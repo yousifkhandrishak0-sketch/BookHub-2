@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookHub — Independent Online Bookstore Across Pakistan</title>
+    <meta
+      name="description"
+      content="BookHub is an independent online bookstore across Pakistan featuring Fiction, Non-Fiction, Academic/CS, Self-Growth, and Urdu/Literature with nationwide Cash on Delivery."
+    />
+    <meta property="og:title" content="BookHub — Independent Online Bookstore Across Pakistan" />
+    <meta
+      property="og:description"
+      content="Curated Fiction, Non-Fiction, Academic/CS, Self-Growth, and Urdu/Literature delivered across Pakistan with Cash on Delivery."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Promotional Notice Bar (Non-sticky, dismissible) -->
+    <div id="notice-bar" class="notice-bar" role="region" aria-label="Delivery notice">
+      <div class="container notice-bar-inner">
+        <p class="notice-text">
+          Free nationwide delivery across Pakistan on orders above PKR 3,500 &bull; Cash on Delivery available
+        </p>
+        <button
+          type="button"
+          id="dismiss-notice"
+          class="notice-close"
+          aria-label="Dismiss delivery notice"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Header (3-Zone Top Bar Contract) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Single-element Brand Wordmark -->
+        <a href="#home" class="brand-mark">BOOK HUB</a>
+
+        <!-- Zone 2: Single-line Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active" data-nav="home">Home</a>
+          <a href="#shop" class="nav-link" data-nav="shop">Shop</a>
+          <a href="#categories" class="nav-link" data-nav="categories">Categories</a>
+          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Search & Cart Trigger -->
+        <div class="header-actions">
+          <form id="header-search-form" class="header-search" role="search">
+            <label for="header-search-input" class="sr-only">Search books by title or author</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="header-search-input"
+              class="header-search-input"
+              placeholder="Search title or author..."
+              autocomplete="off"
+            />
+          </form>
+
+          <button
+            type="button"
+            id="cart-open-btn"
+            class="cart-trigger"
+            aria-label="Open shopping cart"
+            aria-controls="cart-drawer"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-trigger-label">Cart (<span id="cart-count" class="tabular-nums">0</span>)</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-controls="mobile-nav-panel"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="17" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+        <div class="container mobile-nav-inner">
+          <form id="mobile-search-form" class="mobile-search" role="search">
+            <label for="mobile-search-input" class="sr-only">Search books by title or author</label>
+            <input
+              type="search"
+              id="mobile-search-input"
+              class="mobile-search-input"
+              placeholder="Search books by title or author..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Search</button>
+          </form>
+          <nav class="mobile-nav-links" aria-label="Mobile navigation">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#shop" class="mobile-nav-link">Shop</a>
+            <a href="#categories" class="mobile-nav-link">Categories</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Independent Bookstore &middot; Lahore, Karachi &amp; Islamabad</p>
+              <h1 class="hero-title">Curated literature, delivered across Pakistan.</h1>
+              <p class="hero-subtitle">
+                From contemporary global fiction and rigorous computer science texts to classic Urdu prose, BookHub stocks verified editions ready for fast doorstep Cash on Delivery.
+              </p>
+              <div class="hero-actions">
+                <a href="#shop" class="btn btn-primary">Browse Catalog</a>
+                <a href="#categories" class="btn btn-secondary">Explore Categories</a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="hero-image-frame">
+                <img
+                  src="src/assets/images/hero_bookstore_table_1796574777958.jpg"
+                  alt="Curated hardcover and literary books arranged on a walnut and travertine reading table"
+                  class="hero-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="hero-image-fallback" aria-hidden="true">
+                  <span class="fallback-mark">BOOK HUB</span>
+                  <span class="fallback-caption">Curated Editions &middot; Est. Lahore</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width Bookstore Facts Row -->
+          <div class="hero-metrics" aria-label="Storefront highlights">
+            <div class="metric-item">
+              <span class="metric-value tabular-nums">12 Curated Shelves</span>
+              <span class="metric-label">Handpicked across 5 core disciplines</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular-nums">PKR 3,500+</span>
+              <span class="metric-label">Free nationwide courier shipping</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular-nums">48&ndash;72 Hours</span>
+              <span class="metric-label">Cash on Delivery to major Pakistani cities</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section id="categories" class="section categories-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Browse by Discipline</p>
+              <h2 class="section-title">Book Categories</h2>
+            </div>
+            <p class="section-lead">Select a shelf below to filter the live catalog immediately.</p>
+          </div>
+
+          <div id="category-cards-grid" class="category-grid" role="list">
+            <!-- Populated dynamically by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop & Interactive Catalog Section -->
+      <section id="shop" class="section shop-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Curated Collection</p>
+              <h2 class="section-title">Shop Books</h2>
+            </div>
+            <p id="catalog-results-count" class="results-count tabular-nums" aria-live="polite">
+              Showing 12 of 12 books
+            </p>
+          </div>
+
+          <!-- Interactive Filter, Search & Sort Controls -->
+          <div class="catalog-toolbar">
+            <div id="category-filter-bar" class="filter-tabs" role="tablist" aria-label="Filter books by category">
+              <button type="button" class="filter-tab active" data-category="All" role="tab" aria-selected="true">All Books</button>
+              <button type="button" class="filter-tab" data-category="Featured" role="tab" aria-selected="false">Featured</button>
+              <button type="button" class="filter-tab" data-category="Fiction" role="tab" aria-selected="false">Fiction</button>
+              <button type="button" class="filter-tab" data-category="Non-Fiction" role="tab" aria-selected="false">Non-Fiction</button>
+              <button type="button" class="filter-tab" data-category="Academic/CS" role="tab" aria-selected="false">Academic/CS</button>
+              <button type="button" class="filter-tab" data-category="Self-Growth" role="tab" aria-selected="false">Self-Growth</button>
+              <button type="button" class="filter-tab" data-category="Urdu/Literature" role="tab" aria-selected="false">Urdu/Literature</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="catalog-search-wrap">
+                <label for="catalog-search-input" class="sr-only">Filter catalog by title or author</label>
+                <input
+                  type="search"
+                  id="catalog-search-input"
+                  class="catalog-search-input"
+                  placeholder="Filter by title or author..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="sort-wrap">
+                <label for="sort-select" class="sr-only">Sort books</label>
+                <select id="sort-select" class="sort-select" aria-label="Sort books">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="title-asc">Title: A to Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Grid -->
+          <div id="books-grid" class="books-grid">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <!-- Empty State (hidden unless search/filter yields 0 results) -->
+          <div id="catalog-empty-state" class="empty-state" hidden>
+            <h3 class="empty-state-title">No matching editions found</h3>
+            <p class="empty-state-text">
+              Try clearing your search term or switching back to all categories to view our full shelf.
+            </p>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section about-section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-media">
+              <div class="about-image-frame">
+                <img
+                  src="src/assets/images/about_reading_room_1796574780269.jpg"
+                  alt="Independent bookstore reading room with oak bookshelves and warm brass desk lamps"
+                  class="about-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="about-image-fallback" aria-hidden="true">
+                  <span class="fallback-mark">Reading Room</span>
+                  <span class="fallback-caption">Gulberg III, Lahore</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-copy">
+              <p class="eyebrow">Our Story</p>
+              <h2 class="section-title">Built for serious readers across Pakistan.</h2>
+              <p class="about-paragraph">
+                Founded in Lahore, BookHub bridges the gap between thoughtful international publishing, computer science references, and South Asian literary heritage. Every copy is inspected for clean print quality and packed in rigid kraft mailers before dispatch.
+              </p>
+              <p class="about-paragraph">
+                Whether you are assembling a personal home library in Karachi, ordering university algorithms textbooks in Islamabad, or gifting Urdu classics in Multan, our Cash on Delivery network ensures transparent pricing in PKR with zero hidden card surcharges.
+              </p>
+
+              <blockquote class="testimonial-block">
+                <p class="testimonial-quote">
+                  &ldquo;My hardcover computer science edition arrived in Islamabad within 48 hours, sealed cleanly without bent corners, and Cash on Delivery made checkout effortless.&rdquo;
+                </p>
+                <footer class="testimonial-author">
+                  Hamza Tariq &middot; Software Architect, Islamabad
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info">
+              <p class="eyebrow">Customer Care</p>
+              <h2 class="section-title">Contact BookHub</h2>
+              <p class="contact-lead">
+                Need help tracking a Cash on Delivery parcel, requesting an academic title, or placing a university bulk order? Reach our Lahore desk directly.
+              </p>
+
+              <dl class="contact-details">
+                <div class="contact-detail-row">
+                  <dt>Flagship Desk</dt>
+                  <dd>42-B Main Boulevard, Gulberg III, Lahore</dd>
+                </div>
+                <div class="contact-detail-row">
+                  <dt>Support Hours</dt>
+                  <dd>Monday &ndash; Saturday, 10:00 AM &ndash; 8:00 PM PKT</dd>
+                </div>
+                <div class="contact-detail-row">
+                  <dt>Email</dt>
+                  <dd><a href="mailto:orders@bookhub.pk">orders@bookhub.pk</a></dd>
+                </div>
+                <div class="contact-detail-row">
+                  <dt>Phone &amp; WhatsApp Desk</dt>
+                  <dd class="tabular-nums">+92 42 3578 4920</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="contact-form-panel">
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name">Full Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Ayesha Siddiqui" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email" name="email" placeholder="ayesha@example.com" required />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject">Inquiry Topic</label>
+                  <select id="contact-subject" name="subject" required>
+                    <option value="Order Support">Order &amp; Delivery Support</option>
+                    <option value="Book Request">Special Edition / Book Request</option>
+                    <option value="University Bulk">Academic &amp; University Bulk Order</option>
+                    <option value="General">General Inquiry</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Share your order number, book title, or question..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+
+                <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Structured Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#home" class="footer-brand">BOOK HUB</a>
+            <p class="footer-description">
+              Independent online bookstore curating Fiction, Non-Fiction, Academic/CS, Self-Growth, and Urdu Literature across Pakistan.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#shop">Shop Catalog</a></li>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#about">About BookHub</a></li>
+              <li><a href="#contact">Contact Desk</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shelves</h3>
+            <ul class="footer-list">
+              <li><a href="#shop" data-footer-category="Fiction">Fiction</a></li>
+              <li><a href="#shop" data-footer-category="Non-Fiction">Non-Fiction</a></li>
+              <li><a href="#shop" data-footer-category="Academic/CS">Academic / CS</a></li>
+              <li><a href="#shop" data-footer-category="Self-Growth">Self-Growth</a></li>
+              <li><a href="#shop" data-footer-category="Urdu/Literature">Urdu / Literature</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list footer-support-list">
+              <li>Cash on Delivery Nationwide</li>
+              <li>Free Shipping Over PKR 3,500</li>
+              <li>orders@bookhub.pk</li>
+              <li class="tabular-nums">+92 42 3578 4920</li>
+              <li>Gulberg III, Lahore</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 BookHub Pakistan. All rights reserved.</p>
+          <p>Prices shown in Pakistani Rupees (PKR).</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Shopping Cart & COD Checkout Drawer -->
+    <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      hidden
+    >
+      <div class="cart-header">
+        <div>
+          <h2 id="cart-drawer-title" class="cart-title">Your Shopping Cart</h2>
+          <p id="cart-shipping-note" class="cart-shipping-note tabular-nums"></p>
+        </div>
+        <button type="button" id="cart-close-btn" class="icon-close-btn" aria-label="Close shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Meter -->
+      <div class="shipping-meter-wrap" aria-hidden="true">
+        <div id="shipping-meter-fill" class="shipping-meter-fill"></div>
+      </div>
+
+      <div class="cart-body">
+        <!-- Cart Items View -->
+        <div id="cart-items-view">
+          <div id="cart-items-list" class="cart-items-list">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <div id="cart-empty-view" class="cart-empty" hidden>
+            <p class="cart-empty-title">Your cart is currently empty.</p>
+            <p class="cart-empty-text">Explore our curated shelves to add books to your order.</p>
+            <button type="button" id="cart-browse-btn" class="btn btn-primary btn-sm">Browse Books</button>
+          </div>
+        </div>
+
+        <!-- COD Checkout Form View -->
+        <form id="cod-checkout-form" class="cod-form" hidden novalidate>
+          <div class="cod-form-header">
+            <button type="button" id="cod-back-btn" class="text-back-btn">&larr; Back to Cart</button>
+            <h3 class="cod-heading">Cash on Delivery Details</h3>
+          </div>
+
+          <div class="form-field">
+            <label for="cod-name">Recipient Full Name</label>
+            <input type="text" id="cod-name" name="fullName" placeholder="Bilal Ahmed" required />
+          </div>
+
+          <div class="form-field">
+            <label for="cod-phone">Mobile Number (Pakistan)</label>
+            <input type="tel" id="cod-phone" name="phone" placeholder="0300-1234567" required />
+          </div>
+
+          <div class="form-field">
+            <label for="cod-city">City</label>
+            <select id="cod-city" name="city" required>
+              <option value="">Select delivery city</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Faisalabad">Faisalabad</option>
+              <option value="Multan">Multan</option>
+              <option value="Peshawar">Peshawar</option>
+              <option value="Quetta">Quetta</option>
+              <option value="Sialkot">Sialkot</option>
+              <option value="Other">Other City (Pakistan)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="cod-address">Street Address &amp; Landmark</label>
+            <textarea
+              id="cod-address"
+              name="address"
+              rows="3"
+              placeholder="House 14, Street 6, Block K, Gulberg III"
+              required
+            ></textarea>
+          </div>
+
+          <p id="cod-error-msg" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Confirm Cash on Delivery Order</button>
+        </form>
+
+        <!-- Order Confirmation Receipt View -->
+        <div id="cod-receipt-view" class="cod-receipt" hidden>
+          <div class="receipt-badge-text">Order Confirmed &middot; Cash on Delivery</div>
+          <h3 id="receipt-order-id" class="receipt-order-id tabular-nums">Order #BH-1001</h3>
+          <p class="receipt-subtext">
+            Thank you. Your order summary has been saved locally and queued for dispatch within 48&ndash;72 hours.
+          </p>
+
+          <div id="receipt-summary-box" class="receipt-summary-box">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <button type="button" id="receipt-done-btn" class="btn btn-primary btn-full">Continue Browsing</button>
+        </div>
+      </div>
+
+      <div id="cart-footer" class="cart-footer">
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums">PKR 0</span>
+          </div>
+          <div class="total-row">
+            <span>Nationwide Delivery</span>
+            <span id="cart-delivery" class="tabular-nums">PKR 0</span>
+          </div>
+          <div class="total-row total-row-grand">
+            <span>Total (Cash on Delivery)</span>
+            <span id="cart-total" class="tabular-nums">PKR 0</span>
+          </div>
+        </div>
+        <button type="button" id="proceed-cod-btn" class="btn btn-primary btn-full">
+          Proceed to Cash on Delivery
+        </button>
+      </div>
+    </aside>
+
+    <!-- Book Quick View Modal -->
+    <div id="quickview-backdrop" class="modal-backdrop" hidden></div>
+    <div
+      id="quickview-modal"
+      class="quickview-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quickview-title"
+      hidden
+    >
+      <button type="button" id="quickview-close-btn" class="icon-close-btn modal-close-pos" aria-label="Close book details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="quickview-content" class="quickview-content">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </div>
+
+    <!-- Subtle Live Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
